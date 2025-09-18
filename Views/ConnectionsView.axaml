@@ -1,0 +1,69 @@
+﻿<UserControl xmlns="https://github.com/avaloniaui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+             xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+             xmlns:vm="using:sdbui.ViewModels"
+             xmlns:nodes="using:sdbui.ViewModels.Nodes"
+             mc:Ignorable="d" d:DesignWidth="250" d:DesignHeight="600"
+             x:Class="sdbui.Views.ConnectionsView"
+             x:DataType="vm:ConnectionsViewModel"
+             x:Name="This">
+    
+    
+    <!-- 只有一个 TreeView 标签 -->
+    <TreeView ItemsSource="{Binding Connections}" 
+              BorderThickness="0 1 1 1" 
+              BorderBrush="LightGray"
+              > <!-- 为了调试，你可以临时改成 Red -->
+
+        <!-- 1. 右键菜单 -->
+        <TreeView.ContextMenu>
+            <ContextMenu>
+                <MenuItem Header="新建连接..." 
+                          Command="{Binding AddNewConnectionCommand}"
+                          CommandParameter="{Binding $parent[Window]}"/>
+                <MenuItem Header="新建组..." Command="{Binding AddNewGroupCommand}"/>
+                <Separator/>
+                <MenuItem Header="刷新" Command="{Binding RefreshCommand}"/>
+            </ContextMenu>
+        </TreeView.ContextMenu>
+
+        <!-- 2. 数据模板 -->
+        <TreeView.DataTemplates >
+            <TreeDataTemplate DataType="nodes:ConnectionNodeViewModelBase" ItemsSource="{Binding Children}" >
+                <TextBlock Text="{Binding Name}" FontSize="12" Padding="2"/>
+            </TreeDataTemplate>
+        </TreeView.DataTemplates>
+        
+        <TreeView.ItemContainerTheme>
+            <ControlTheme TargetType="TreeViewItem" BasedOn="{StaticResource {x:Type TreeViewItem}}">
+                <Setter Property="Padding" Value="5,0"/>
+                
+                <Style Selector="^ /template/ ContentPresenter#PART_HeaderPresenter">
+                    <Setter Property="CornerRadius" Value="4"/>
+                    <Setter Property="Background" Value="Transparent"/>
+                </Style>
+
+                <Style Selector="^:pointerover /template/ ContentPresenter#PART_HeaderPresenter">
+                    <Setter Property="Background" Value="#F0F0F0"/>
+                </Style>
+
+                <Style Selector="^:selected /template/ ContentPresenter#PART_HeaderPresenter">
+                    <Setter Property="Background" Value="#D0E4F8"/>
+                    <Setter Property="Foreground" Value="#1C1C1C"/>
+                </Style>
+                
+                <Style Selector="^:selected:pointerover /template/ ContentPresenter#PART_HeaderPresenter">
+                    <Setter Property="Background" Value="#B9D7F4"/>
+                </Style>
+                
+                <Setter Property="ContextMenu">
+                    <ContextMenu DataContext="{Binding #This.DataContext}">
+                    </ContextMenu>
+                </Setter>
+            </ControlTheme>
+        </TreeView.ItemContainerTheme>
+    
+    </TreeView>
+    
+</UserControl>

@@ -1,0 +1,84 @@
+﻿<Window xmlns="https://github.com/avaloniaui"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+        xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+        xmlns:vm="clr-namespace:sdbui.ViewModels"
+        xmlns:viewModels="clr-namespace:AvaloniaMenuApp.ViewModels"
+        mc:Ignorable="d" d:DesignWidth="800" d:DesignHeight="450"
+        x:Class="sdbui.Views.NewConnectionWindow"
+        x:DataType="viewModels:NewConnectionViewModel"
+        CanResize="False"
+        WindowStartupLocation="CenterOwner"
+        Title="新建数据库连接">
+    
+  <Grid RowDefinitions="Auto,Auto,Auto,Auto,Auto,Auto,*" Margin="20">
+    <!-- 上面的输入框部分保持不变... -->
+    <Grid Grid.Row="0" ColumnDefinitions="Auto,*" Margin="0,5">
+      <TextBlock Grid.Column="0" Text="连接名称:" VerticalAlignment="Center" Margin="0,0,10,0" Width="80"/>
+      <TextBox Grid.Column="1" Text="{Binding ConnectionName}"/>
+    </Grid>
+
+    <Grid Grid.Row="1" ColumnDefinitions="Auto,*" Margin="0,5">
+      <TextBlock Grid.Column="0" Text="IP/主机名:" VerticalAlignment="Center" Margin="0,0,10,0" Width="80"/>
+      <TextBox Grid.Column="1" Text="{Binding Host}"/>
+    </Grid>
+    
+    <Grid Grid.Row="2" ColumnDefinitions="Auto,*" Margin="0,5">
+      <TextBlock Grid.Column="0" Text="端口:" VerticalAlignment="Center" Margin="0,0,10,0" Width="80"/>
+      <TextBox Grid.Column="1" Text="{Binding Port}"/>
+    </Grid>
+    
+    <Grid Grid.Row="3" ColumnDefinitions="Auto,*" Margin="0,5">
+      <TextBlock Grid.Column="0" Text="用户名:" VerticalAlignment="Center" Margin="0,0,10,0" Width="80"/>
+      <TextBox Grid.Column="1" Text="{Binding UserName}"/>
+    </Grid>
+
+    <Grid Grid.Row="4" ColumnDefinitions="Auto,*" Margin="0,5">
+      <TextBlock Grid.Column="0" Text="密码:" VerticalAlignment="Center" Margin="0,0,10,0" Width="80"/>
+      <TextBox Grid.Column="1" Text="{Binding Password}" PasswordChar="*"/>
+    </Grid>
+    
+    <Grid Grid.Row="5" ColumnDefinitions="Auto,*" Margin="0,5">
+      <TextBlock Grid.Column="0" Text="数据库类型:" VerticalAlignment="Center" Margin="0,0,10,0" Width="80"/>
+      <ComboBox Grid.Column="1" 
+                ItemsSource="{Binding DatabaseTypes}" 
+                SelectedItem="{Binding SelectedDatabaseType}"/>
+    </Grid>
+    <!-- 按钮区域 (已更新) -->
+    <Grid Grid.Row="6" ColumnDefinitions="*,Auto" VerticalAlignment="Bottom">
+      
+      <!-- 左侧：测试连接和加载指示器 -->
+      <StackPanel Grid.Column="0" Orientation="Horizontal" VerticalAlignment="Center">
+        <Button Content="测试连接"
+                Command="{Binding TestConnectionCommand}"
+                Classes="Hyperlink"
+                IsEnabled="{Binding !IsTesting}"/>
+        
+        <ProgressBar IsIndeterminate="True" 
+                     IsVisible="{Binding IsTesting}" 
+                     Width="100" 
+                     Margin="10,0,0,0"/>
+        <TextBlock Text="正在测试..." 
+                   IsVisible="{Binding IsTesting}"
+                   VerticalAlignment="Center"
+                   Margin="5,0,0,0"/>
+      </StackPanel>
+      
+      <!-- 右侧：取消和保存按钮 -->
+      <StackPanel Grid.Column="1" Orientation="Horizontal" HorizontalAlignment="Right">
+        <Button Content="取消" 
+                Command="{Binding CancelCommand}"
+                CommandParameter="{Binding $parent[Window]}"
+                Margin="0,0,10,0"
+                IsEnabled="{Binding !IsTesting}"/>
+              
+        <Button Content="保存" 
+                Classes="accent"
+                Command="{Binding SaveCommand}"
+                CommandParameter="{Binding $parent[Window]}"
+                IsEnabled="{Binding !IsTesting}"/>
+      </StackPanel>
+    </Grid>
+  </Grid>
+        
+</Window>

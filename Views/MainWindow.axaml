@@ -1,0 +1,46 @@
+<Window xmlns="https://github.com/avaloniaui"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:vm="using:sdbui.ViewModels"
+        xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+        xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+        xmlns:views="clr-namespace:sdbui.Views"
+        mc:Ignorable="d" d:DesignWidth="800" d:DesignHeight="450"
+        WindowStartupLocation="CenterScreen"
+        x:Class="sdbui.Views.MainWindow"
+        x:DataType="vm:MainWindowViewModel"
+        Icon="/Assets/avalonia-logo.ico"
+        Title="SDbui">
+        
+        <DockPanel>
+                <Menu DockPanel.Dock="Top">
+                        <MenuItem Header="操作">
+                                <!-- 使用 CommandParameter 传递当前窗口的引用 -->
+                                <MenuItem Header="新建连接(_N)..." Command="{Binding OpenNewConnectionDialogCommand}" CommandParameter="{Binding $parent[Window]}"/>
+                                <MenuItem Header="结构同步..." Command="{Binding OpenNewConnectionDialogCommand}" CommandParameter="{Binding $parent[Window]}"/>
+                                <MenuItem Header="数据同步..." Command="{Binding OpenNewConnectionDialogCommand}" CommandParameter="{Binding $parent[Window]}"/>
+                                <Separator/>
+                                <MenuItem Header="退出(_X)"/>
+                        </MenuItem>
+                        <MenuItem Header="帮助(_H)">
+                                <MenuItem Header="关于(_A)..." 
+                                          Command="{Binding OpenAboutCommand}"
+                                          CommandParameter="{Binding $parent[Window]}"/>
+                        </MenuItem>
+                </Menu>
+                <!-- 主体内容区 -->
+                <Grid ColumnDefinitions="250,Auto,*">
+      
+                        <!-- 左侧面板: 使用用户控件 -->
+                        <views:ConnectionsView Grid.Column="0" DataContext="{Binding ConnectionsPane}"/>
+      
+                        <!-- 分割条 -->
+                        <GridSplitter Grid.Column="1" Width="5" Background="LightGray" ResizeDirection="Columns"/>
+      
+                        <!-- 右侧面板: 使用用户控件 -->
+                        <views:MainContentView Grid.Column="2" DataContext="{Binding ContentPane}"/>
+      
+                </Grid>
+                
+        </DockPanel>
+        
+</Window>

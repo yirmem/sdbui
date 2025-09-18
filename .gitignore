@@ -1,0 +1,44 @@
+# 编译输出目录
+[Bb]in/
+[Oo]bj/
+
+# NuGet 包目录
+[Nn]uget/
+[Pp]ackages/
+
+# 构建结果，如 DLL 和可执行文件
+*.dll
+*.exe
+*.pdb
+*.winmd
+*.lib
+*.dylib
+*.so
+
+# 运行时生成的文件
+appsettings.*.json
+
+# 日志文件
+*.log
+logs/
+
+# 用户特定文件
+*.user
+*.userosscache
+*.sln.docstates
+
+# IDE 相关文件
+.vs/
+.idea/
+*.swp
+*.swo
+
+# Avalonia 特定文件（根据情况调整）
+Avalonia/
+
+# 操作系统生成的文件
+.DS_Store
+Thumbs.db
+
+# 项目特定或本地配置文件（切勿提交敏感信息！）
+appsettings.Development.json
