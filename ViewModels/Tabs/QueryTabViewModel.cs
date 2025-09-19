@@ -1,13 +1,13 @@
 ﻿using CommunityToolkit.Mvvm.Input;
-using sdbui.ViewModels.Nodes;
+using sdbui.Models;
 
 namespace sdbui.ViewModels.Tabs;
 
 public class QueryTabViewModel: TabViewModelBase
 {
-    public ConnectionNodeViewModel Connection { get; }
+    public DbConnection Connection { get; }
 
-    public QueryTabViewModel(ConnectionNodeViewModel connection, IRelayCommand<TabViewModelBase> closeTabCommand)
+    public QueryTabViewModel(DbConnection connection, IRelayCommand<TabViewModelBase> closeTabCommand)
         : base($"{connection.Name} - 查询", closeTabCommand)
     {
         Connection = connection;

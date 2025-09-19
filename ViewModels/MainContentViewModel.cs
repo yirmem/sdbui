@@ -1,7 +1,7 @@
 ﻿using System.Collections.ObjectModel;
 using CommunityToolkit.Mvvm.ComponentModel;
 using CommunityToolkit.Mvvm.Input;
-using sdbui.ViewModels.Nodes;
+using sdbui.Models;
 using sdbui.ViewModels.Tabs;
 
 namespace sdbui.ViewModels;
@@ -36,7 +36,7 @@ public partial class MainContentViewModel: ViewModelBase
     }
     
     // 公开一个方法来处理打开新标签的请求
-    public void OpenNewQueryTab(ConnectionNodeViewModel connection)
+    public void OpenNewQueryTab(DbConnection connection)
     {
         var newTab = new QueryTabViewModel(connection, CloseTabCommand);
         OpenTabs.Add(newTab);

@@ -28,7 +28,7 @@ public class SqliteDataService<T> where T : new()
             var dbPath = Path.Combine(AppContext.BaseDirectory, databaseFileName);
             _connectionString = $"Data Source={dbPath}";
             _tableName = typeof(T).Name + "s"; // 例如，ConnectionProfile -> ConnectionProfiles
-            _properties = typeof(T).GetProperties();
+            _properties = typeof(T).GetProperties().Where(p => p.GetCustomAttribute<NotMappedAttribute>() == null).ToArray();;
             
             // 约定：使用名为 Id 或带有 [Key] 特性的属性作为主键
             _primaryKeyProperty = _properties.FirstOrDefault(p => 

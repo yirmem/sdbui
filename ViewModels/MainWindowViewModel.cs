@@ -30,11 +30,7 @@ public partial class MainWindowViewModel : ViewModelBase, IRecipient<OpenNewTabM
     // 实现消息接收接口的方法
     public void Receive(OpenNewTabMessage message)
     {
-        if (message.Payload is Nodes.ConnectionNodeViewModel connection)
-        {
-            // 当接收到消息时，调用 ContentPane 的方法来打开标签
-            ContentPane.OpenNewQueryTab(connection);
-        }
+        
     }
     
     [RelayCommand]

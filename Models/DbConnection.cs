@@ -1,4 +1,5 @@
 ﻿using System;
+using System.Collections.ObjectModel;
 using System.ComponentModel.DataAnnotations;
 using System.ComponentModel.DataAnnotations.Schema;
 
@@ -20,6 +21,10 @@ public class DbConnection
     public string DbType { get; set; }
     
     public string DbPath { get; set; }
+    
+    
+    [NotMapped]
+    public ObservableCollection<DbConnection> Children { get; set; } = new();
 
     public override string ToString()
     {

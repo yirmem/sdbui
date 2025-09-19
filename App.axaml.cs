@@ -10,7 +10,6 @@ using sdbui.Services;
 using sdbui.ViewModels;
 using sdbui.Views;
 using System;
-using sdbui.ViewModels.Nodes;
 
 namespace sdbui;
 
@@ -68,7 +67,6 @@ public partial class App : Application
         services.AddTransient<MainWindowViewModel>();
         services.AddTransient<NewConnectionViewModel>(); 
         services.AddTransient<ConnectionsViewModel>(); 
-        services.AddTransient<ConnectionNodeViewModel>(); 
         
         // ... 注册所有其他的 ViewModel
 

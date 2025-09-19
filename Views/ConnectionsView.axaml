@@ -3,7 +3,7 @@
              xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
              xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
              xmlns:vm="using:sdbui.ViewModels"
-             xmlns:nodes="using:sdbui.ViewModels.Nodes"
+             xmlns:models="clr-namespace:sdbui.Models"
              mc:Ignorable="d" d:DesignWidth="250" d:DesignHeight="600"
              x:Class="sdbui.Views.ConnectionsView"
              x:DataType="vm:ConnectionsViewModel"
@@ -30,7 +30,7 @@
 
         <!-- 2. 数据模板 -->
         <TreeView.DataTemplates >
-            <TreeDataTemplate DataType="nodes:ConnectionNodeViewModelBase" ItemsSource="{Binding Children}" >
+            <TreeDataTemplate DataType="models:DbConnection" ItemsSource="{Binding Children}" >
                 <TextBlock Text="{Binding Name}" FontSize="12" Padding="2"/>
             </TreeDataTemplate>
         </TreeView.DataTemplates>
@@ -58,7 +58,19 @@
                 </Style>
                 
                 <Setter Property="ContextMenu">
-                    <ContextMenu DataContext="{Binding #This.DataContext}">
+                    <ContextMenu>
+                        <!-- 
+                    我们不再在 ContextMenu 上设置 DataContext。
+                    让它的默认行为生效。
+                -->
+                
+                        <MenuItem Header="编辑连接..." 
+                                  Command="{Binding $parent[TreeView].DataContext.EditConnectionCommand}"
+                                  CommandParameter="{Binding}"/>
+                          
+                        <MenuItem Header="删除连接" 
+                                  Command="{Binding $parent[TreeView].DataContext.DeleteConnectionCommand}"
+                                  CommandParameter="{Binding}"/>
                     </ContextMenu>
                 </Setter>
             </ControlTheme>
